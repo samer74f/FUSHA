@@ -310,6 +310,15 @@
   display: grid;
 }
 
+.store-product-image.store-catalog-photo,
+.product-detail > .store-catalog-photo {
+  box-sizing: border-box;
+  max-height: 25rem;
+  padding: .75rem;
+  background: #f2f4ed;
+  object-fit: contain;
+}
+
 .product-detail-copy h1 {
   margin: 9px 0 12px;
   color: #24452e;

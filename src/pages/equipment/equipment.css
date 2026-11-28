@@ -71,6 +71,10 @@
 :where(.equipment-shell) details { margin-top: .75rem; border-top: 1px solid var(--line); padding-top: .65rem; }
 :where(.equipment-shell) summary { font-weight: 700; color: var(--forest); font-size: .9rem; }
 :where(.equipment-shell) details h4 { margin-top: .55rem; }
+:where(.equipment-shell) .equipment-video { margin-block-start: .75rem; }
+:where(.equipment-shell) .equipment-video h4 { margin-block: .7rem .3rem; }
+:where(.equipment-shell) .equipment-video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; margin-block: .6rem; border: 0; border-radius: .55rem; background: #e5e1d4; }
+:where(.equipment-shell) .equipment-video a, :where(.equipment-shell) .equipment-video small { display: block; color: var(--forest); }
 :where(.equipment-shell) .section-line { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem; }
 :where(.equipment-shell) .equipment-packing-form, :where(.equipment-shell) .packing-panel, :where(.equipment-shell) .listing-form, :where(.equipment-shell) .empty, :where(.equipment-shell) .notice { border: 1px solid var(--line); background: var(--paper); border-radius: .9rem; padding: 1rem; margin-top: .8rem; }
 :where(.equipment-shell) .equipment-packing-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); gap: .8rem; align-items: end; }

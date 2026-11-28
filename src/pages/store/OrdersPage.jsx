@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../../components/auth/useAuth.js'
+import { getProductContent } from './productContent.js'
 import { getOrders } from './storeService.js'
 import './store.css'
 import { useStoreLocale } from './storeLocale.js'
@@ -60,7 +61,10 @@ export default function OrdersPage() {
                 </div>
                 <p>{t('Date: {date}', { date: new Date(order.created_at).toLocaleDateString(language === 'ar' ? 'ar' : 'en-GB') })}</p>
                 {(order.order_items ?? []).map((item) => (
-                  <p className="order-item-line" key={item.id}>{item.product_name} × {item.quantity} — {(Number(item.unit_price) * item.quantity).toFixed(2)} ₪</p>
+                  <p className="order-item-line" key={item.id} dir="auto">
+                    {getProductContent({ id: item.product_id, name: item.product_name }, language).name}
+                    {' × '}{item.quantity}{' — '}{(Number(item.unit_price) * item.quantity).toFixed(2)} ₪
+                  </p>
                 ))}
                 <strong className="order-total">{t('Total: {amount} ₪', { amount: Number(order.total).toFixed(2) })}</strong>
               </article>

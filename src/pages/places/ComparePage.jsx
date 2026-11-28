@@ -5,7 +5,7 @@ import { EmptyState, ErrorState, Loading } from '../../components/places/Status'
 import { useAsync } from '../../hooks/useAsync'
 import { MAX_COMPARE, clearCompare, toggleCompare, useCompare } from '../../hooks/useCompare'
 import { getPlaces, getPlacesByIds } from '../../services/placesService'
-import { getLocalizedPlaceContent } from './placesData'
+import { getLocalizedPlaceContent, getPlaceFacts } from './placesData'
 import { usePlacesText } from './placesText'
 
 const loadAll = () => getPlaces({ sort: 'name' })
@@ -19,7 +19,7 @@ export default function ComparePage() {
   const { data: all } = useAsync(loadAll)
   const options = all?.filter((place) => !ids.includes(place.id)) ?? []
   const visible = chosen?.filter((place) => ids.includes(place.id))
-    .map((place) => ({ ...place, ...getLocalizedPlaceContent(place, t.language) }))
+    .map((place) => ({ ...place, ...getLocalizedPlaceContent(place, t.language), ...getPlaceFacts(place, t.language) }))
 
   return (
     <div className="wrap pl-page">

@@ -2,6 +2,9 @@ import { useEffect, useState } from 'react'
 import { Link, useLocation, useParams } from 'react-router-dom'
 import { useAuth } from '../../components/auth/useAuth.js'
 import { useCart } from '../../components/store/useCart.js'
+import { getCatalogPhoto } from '../../services/catalogPhotos.js'
+import PhotoCredit from '../../components/common/PhotoCredit.jsx'
+import { getProductContent } from './productContent.js'
 import { getProduct } from './storeService.js'
 import './store.css'
 import { useStoreLocale } from './storeLocale.js'
@@ -16,6 +19,8 @@ export default function ProductDetailsPage() {
   const [loading, setLoading] = useState(true)
   const [errorMessage, setErrorMessage] = useState('')
   const [notice, setNotice] = useState('')
+  const content = product ? getProductContent(product, language) : null
+  const credit = getCatalogPhoto(product?.image_url)
 
   useEffect(() => {
     let isMounted = true
@@ -57,11 +62,14 @@ export default function ProductDetailsPage() {
       {!loading && errorMessage && <p className="store-state store-state-error" role="alert">{t(errorMessage)}</p>}
       {!loading && product && (
         <article className="product-detail">
-          {product.image_url ? <img src={product.image_url} alt={product.name} /> : <div className="product-detail-placeholder">FUSHA</div>}
+          {product.image_url ? (
+            <img className={credit ? 'store-catalog-photo' : undefined} src={product.image_url} alt={content.name} />
+          ) : <div className="product-detail-placeholder">FUSHA</div>}
           <div className="product-detail-copy">
-            <span className="store-category">{product.category || t('Trip gear')}</span>
-            <h1>{product.name}</h1>
-            <p>{product.description || t('Product details will be available soon.')}</p>
+            <span className="store-category">{content.category || t('Trip gear')}</span>
+            <h1 dir="auto">{content.name}</h1>
+            <p dir="auto">{content.description || t('Product details will be available soon.')}</p>
+            {credit && <PhotoCredit photo={credit} label={t('Photo source')} />}
             <strong className="product-detail-price">{Number(product.price).toFixed(2)} ₪</strong>
             <p className="product-stock">{Number(product.stock) > 0 ? t('In stock: {count}', { count: product.stock }) : t('Out of stock')}</p>
             {user || Number(product.stock) <= 0 ? (

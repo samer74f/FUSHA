@@ -28,7 +28,10 @@ export default function HomePage() {
           <h1>{t.home.title}</h1>
           <p>{t.home.lead}</p>
           <form className="pl-hero-search" role="search" onSubmit={search}>
-            <input name="q" type="search" placeholder={t.home.search} aria-label={t.home.search} />
+            <label className="pl-search-field">
+              <span className="pl-search-icon" aria-hidden="true" />
+              <input name="q" type="search" dir="auto" placeholder={t.home.search} aria-label={t.home.search} />
+            </label>
             <button type="submit">{t.home.go}</button>
           </form>
         </div>

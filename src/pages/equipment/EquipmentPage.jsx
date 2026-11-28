@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import { result, supabase } from '../../services/supabase'
 import { categories, getEquipmentCategories, guide, localizeGuideRow, localizeTemplateRow, templates } from './equipmentCatalog'
 import { equipmentText } from './equipmentText'
+import EquipmentVideo from './EquipmentVideo'
+import { equipmentVideos } from './equipmentVideos'
 import PackingList from './PackingList'
 import UsedGear from './UsedGear'
 import './equipment.css'
@@ -91,6 +93,7 @@ function EquipmentGuide({ items, language, title, text }) {
                 <h4>{text.selection}</h4>
                 <p>{item.selection_tips}</p>
               </details>
+              {equipmentVideos[item.id] && <EquipmentVideo video={equipmentVideos[item.id]} language={language} text={text} />}
             </div>
           </article>
         ))}

@@ -1,15 +1,19 @@
 import { Link, useLocation } from 'react-router-dom'
+import { getProductContent } from '../../pages/store/productContent.js'
 import { useStoreLocale } from '../../pages/store/storeLocale.js'
+import { getCatalogPhoto } from '../../services/catalogPhotos.js'
 
 export default function ProductCard({ product, onAdd, canAdd }) {
-  const { t } = useStoreLocale()
+  const { language, t } = useStoreLocale()
+  const { name, description, category } = getProductContent(product, language)
   const location = useLocation()
   const inStock = Number(product.stock) > 0
+  const photoClass = getCatalogPhoto(product.image_url) ? 'store-product-image store-catalog-photo' : 'store-product-image'
   return (
     <article className="store-product-card">
-      <Link className="store-product-image-link" to={`/store/${product.id}`}>
+      <Link className="store-product-image-link" to={`/store/${product.id}`} tabIndex={-1} aria-hidden="true">
         {product.image_url ? (
-          <img className="store-product-image" src={product.image_url} alt={product.name} />
+          <img className={photoClass} src={product.image_url} alt="" loading="lazy" />
         ) : (
           <div className="store-product-image store-product-image-placeholder" aria-label={t('No image available')}>
             FUSHA
@@ -17,9 +21,9 @@ export default function ProductCard({ product, onAdd, canAdd }) {
         )}
       </Link>
       <div className="store-product-info">
-        <span className="store-category">{product.category || t('Trip gear')}</span>
-        <h2><Link to={`/store/${product.id}`}>{product.name}</Link></h2>
-        <p className="store-product-description">{product.description || t('Practical gear for your next adventure.')}</p>
+        <span className="store-category">{category || t('Trip gear')}</span>
+        <h2><Link to={`/store/${product.id}`} dir="auto">{name}</Link></h2>
+        <p className="store-product-description" dir="auto">{description || t('Practical gear for your next adventure.')}</p>
         <div className="store-product-footer">
           <strong>{Number(product.price).toFixed(2)} ₪</strong>
           {canAdd || !inStock ? (
