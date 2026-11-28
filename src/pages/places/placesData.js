@@ -23,14 +23,16 @@ const arabicRegions = new Map([
   ['Haifa District', 'منطقة حيفا'],
 ])
 
-const arabicPlaces = new Map([
+const placeTranslations = new Map([
   ['wadi-qelt', {
     name: 'وادي القلط',
-    description: 'وادٍ صحراوي قرب أريحا تحيط به جروف من الحجر الجيري. تحكي ينابيعه وآثار قنوات المياه القديمة قصة الوادي. الصورة من Hardscarf عبر Wikimedia Commons بترخيص CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).',
+    description: 'وادٍ صحراوي قرب أريحا تحيط به جروف من الحجر الجيري. تحكي ينابيعه وآثار قنوات المياه القديمة قصة الوادي.',
+    oldPhotoCredit: 'Photo by Hardscarf, Wikimedia Commons, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).',
   }],
   ['battir-terraces', {
     name: 'مدرّجات بتّير',
-    description: 'تغطي المدرّجات الحجرية وبساتين الزيتون التلال المحيطة ببتّير. وما زالت قنوات تغذّيها الينابيع تروي أجزاء من هذا المشهد الثقافي المدرج على قائمة اليونسكو للتراث العالمي. الصورة من Bukvoed عبر Wikimedia Commons بترخيص CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).',
+    description: 'تغطي المدرّجات الحجرية وبساتين الزيتون التلال المحيطة ببتّير. وما زالت قنوات تغذّيها الينابيع تروي أجزاء من هذا المشهد الثقافي المدرج على قائمة اليونسكو للتراث العالمي.',
+    oldPhotoCredit: 'Photo by Bukvoed, Wikimedia Commons, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).',
   }],
   ['sebastia-archaeological-site', {
     name: 'موقع سبسطية الأثري',
@@ -54,11 +56,17 @@ export function getLocalizedRegionName(region, language) {
 }
 
 export function getLocalizedPlaceContent(place, language) {
-  const translation = language === 'ar' ? arabicPlaces.get(place.slug) : undefined
+  const placeTranslation = placeTranslations.get(place.slug)
+  const translation = language === 'ar' ? placeTranslation : undefined
+  const photoCredit = placeTranslation?.oldPhotoCredit
+  const description = place.description?.trimEnd()
+  const englishDescription = photoCredit && description?.endsWith(photoCredit)
+    ? description.slice(0, -photoCredit.length).trimEnd()
+    : place.description
   return {
     name: translation?.name ?? place.name,
     region: getLocalizedRegionName(place.region, language),
-    description: translation?.description ?? place.description,
+    description: translation?.description ?? englishDescription,
   }
 }
 

@@ -298,7 +298,7 @@
   background: white;
 }
 
-.product-detail > img,
+.product-detail img,
 .product-detail-placeholder {
   width: 100%;
   min-height: 350px;
@@ -311,7 +311,7 @@
 }
 
 .store-product-image.store-catalog-photo,
-.product-detail > .store-catalog-photo {
+.product-detail .store-catalog-photo {
   box-sizing: border-box;
   max-height: 25rem;
   padding: .75rem;
@@ -610,7 +610,7 @@
   .store-grid { grid-template-columns: 1fr; }
   .store-product-image { height: 230px; }
   .product-detail { grid-template-columns: 1fr; margin-top: 20px; }
-  .product-detail > img, .product-detail-placeholder { min-height: 250px; }
+  .product-detail img, .product-detail-placeholder { min-height: 250px; }
   .cart-layout, .checkout-layout { grid-template-columns: 1fr; }
   .cart-item { grid-template-columns: 76px minmax(0, 1fr); }
   .cart-item > img, .cart-item-placeholder { width: 76px; height: 76px; }

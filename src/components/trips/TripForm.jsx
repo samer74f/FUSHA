@@ -4,11 +4,61 @@ import { getActionErrorMessage, tripTypes } from "./tripText";
 import "../../pages/trips/CreateTrip.css";
 
 function formatDateTimeForInput(timestamp) {
-  if (!timestamp) return undefined;
+  if (!timestamp) return "";
   const date = new Date(timestamp);
   const offsetInMilliseconds = date.getTimezoneOffset() * 60 * 1000;
   const localTime = new Date(date.getTime() - offsetInMilliseconds);
   return localTime.toISOString().slice(0, 16);
+}
+
+function readDateTime(formData, name) {
+  const day = formData.get(name + "_day");
+  const month = formData.get(name + "_month");
+  const year = formData.get(name + "_year");
+  const time = formData.get(name + "_time");
+  if (!day || !month || !year || !time) return "";
+
+  const date = year.padStart(4, "0") + "-" + month + "-" + day.padStart(2, "0");
+  const calendarDate = new Date(date + "T00:00:00Z");
+  if (!Number.isFinite(calendarDate.getTime()) || calendarDate.toISOString().slice(0, 10) !== date) return "";
+  return date + "T" + time;
+}
+
+function TripScheduleFields({ name, heading, initialDateTime, text }) {
+  const [initialDate, initialTime] = initialDateTime.split("T");
+  const [year, month, day] = initialDate.split("-");
+
+  return (
+    <fieldset className="trip-schedule-fields">
+      <legend>{heading}</legend>
+      <div className="trip-date-fields">
+        <label>
+          {text.scheduleDay}
+          <input name={name + "_day"} type="number" min="1" max="31" inputMode="numeric"
+            defaultValue={day ? Number(day) : undefined} required />
+        </label>
+        <label>
+          {text.scheduleMonth}
+          <select name={name + "_month"} aria-label={text.scheduleMonth} defaultValue={month || ""} required>
+            <option value="" disabled>{text.chooseMonth}</option>
+            {text.scheduleMonths.map((monthName, index) => {
+              const monthNumber = String(index + 1).padStart(2, "0");
+              return <option key={monthNumber} value={monthNumber}>{monthName}</option>;
+            })}
+          </select>
+        </label>
+        <label>
+          {text.scheduleYear}
+          <input name={name + "_year"} type="number" min="1" max="9999" inputMode="numeric"
+            defaultValue={year || undefined} required />
+        </label>
+      </div>
+      <label className="trip-time-field">
+        {text.scheduleTime}
+        <input name={name + "_time"} type="time" defaultValue={initialTime} required />
+      </label>
+    </fieldset>
+  );
 }
 
 function TripForm({ trip, text, typeSupported, onSave, cancelTo }) {
@@ -26,8 +76,8 @@ function TripForm({ trip, text, typeSupported, onSave, cancelTo }) {
     setValidationError("");
     setSaveError(null);
     const formData = new FormData(event.currentTarget);
-    const startInput = formData.get("starts_at");
-    const endInput = formData.get("ends_at");
+    const startInput = readDateTime(formData, "start");
+    const endInput = readDateTime(formData, "end");
     // Keep the original timestamps when the organizer leaves those fields unchanged.
     const keepStartTime = trip && startInput === initialStartInput;
     const keepEndTime = trip && endInput === initialEndInput;
@@ -46,7 +96,11 @@ function TripForm({ trip, text, typeSupported, onSave, cancelTo }) {
       setValidationError("invalidFields");
       return;
     }
-    if (!startInput || !endInput || !Number.isFinite(startDate.getTime()) || !(endDate > startDate)) {
+    if (!startInput || !endInput || !Number.isFinite(startDate.getTime()) || !Number.isFinite(endDate.getTime())) {
+      setValidationError("invalidScheduleDate");
+      return;
+    }
+    if (!(endDate > startDate)) {
       setValidationError("invalidSchedule");
       return;
     }
@@ -80,14 +134,11 @@ function TripForm({ trip, text, typeSupported, onSave, cancelTo }) {
           {text.location}
           <input name="location" dir="auto" defaultValue={trip?.location ?? ""} maxLength={160} required={!trip} />
         </label>
-        <label>
-          {text.starts} ({text.localTime})
-          <input name="starts_at" type="datetime-local" defaultValue={initialStartInput} required />
-        </label>
-        <label>
-          {text.ends} ({text.localTime})
-          <input name="ends_at" type="datetime-local" defaultValue={initialEndInput} required />
-        </label>
+        <div className="trip-schedule trip-form-wide">
+          <p className="trip-schedule-help">{text.localTime}</p>
+          <TripScheduleFields name="start" heading={text.starts} initialDateTime={initialStartInput} text={text} />
+          <TripScheduleFields name="end" heading={text.ends} initialDateTime={initialEndInput} text={text} />
+        </div>
         {typeSupported ? (
           <label>
             {text.type}

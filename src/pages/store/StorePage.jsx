@@ -52,8 +52,9 @@ export default function StorePage() {
   )
 
   const filteredProducts = products.filter((product) => {
+    const english = getProductContent(product, 'en')
     const arabic = getProductContent(product, 'ar')
-    const matchesSearch = [product.name, product.description, product.category, arabic.name, arabic.description, arabic.category]
+    const matchesSearch = [english.name, english.description, english.category, arabic.name, arabic.description, arabic.category]
       .join(' ')
       .toLowerCase()
       .includes(search.trim().toLowerCase())

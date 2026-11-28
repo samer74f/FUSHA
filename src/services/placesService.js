@@ -81,9 +81,10 @@ function normalizePlaceSearch(value) {
 }
 
 function matchesPlaceSearch(place, search) {
+  const english = getLocalizedPlaceContent(place, 'en')
   const arabic = getLocalizedPlaceContent(place, 'ar')
   const plan = getPlacePlan(place.slug)
-  const searchableText = [place.name, place.region, place.description, arabic.name, arabic.region, arabic.description,
+  const searchableText = [english.name, english.region, english.description, arabic.name, arabic.region, arabic.description,
     ...getPlaceActivities(plan, 'en'), ...getPlaceActivities(plan, 'ar')]
   return normalizePlaceSearch(searchableText.join(' ')).includes(search)
 }

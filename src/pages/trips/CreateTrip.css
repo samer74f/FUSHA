@@ -7,7 +7,7 @@
   margin-block-start: 1.25rem;
 }
 
-.trip-form fieldset {
+.trip-form > fieldset {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
@@ -19,6 +19,59 @@
 
 .trip-form-wide {
   grid-column: 1 / -1;
+}
+
+.trip-schedule {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .6rem 1rem;
+}
+
+.trip-schedule-help {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.trip-schedule-fields {
+  min-inline-size: 0;
+  margin: 0;
+  padding: .7rem .8rem .8rem;
+  border: 1px solid var(--trip-border);
+  border-radius: .65rem;
+}
+
+.trip-schedule-fields legend {
+  padding-inline: .35rem;
+  color: var(--trip-green);
+  font-weight: 700;
+}
+
+.trip-date-fields {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.25fr) minmax(0, 1.1fr);
+  gap: .45rem;
+}
+
+.trip-date-fields :is(input, select) {
+  padding-inline: .4rem;
+}
+
+.trip-date-fields input {
+  appearance: textfield;
+  text-align: center;
+}
+
+.trip-date-fields input::-webkit-inner-spin-button {
+  appearance: none;
+}
+
+.trip-schedule-help {
+  color: var(--trip-muted);
+  font-size: .875rem;
+}
+
+.trip-time-field {
+  margin-block-start: .65rem;
 }
 
 .trip-form textarea {
@@ -35,7 +88,13 @@
 }
 
 @media (max-width: 36rem) {
-  .trip-form fieldset {
+  .trip-form > fieldset {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 42rem) {
+  .trip-schedule {
     grid-template-columns: minmax(0, 1fr);
   }
 }

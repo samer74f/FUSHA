@@ -8,32 +8,33 @@ export const demoProductIds = {
 
 const demoProducts = {
   [demoProductIds.backpack]: {
-    name: 'Day Hike Backpack (Demo)',
-    nameAr: 'حقيبة ظهر لرحلة يومية (تجريبي)',
-    description: 'A daypack for water, snacks and an extra layer. Demo listing for FUSHA. Checkout creates a practice order. Photo by Wilfredor (CC0 1.0).',
-    descriptionAr: 'حقيبة للماء والوجبات الخفيفة وقطعة ملابس إضافية. المنتج تجريبي في فسحة، وإتمام الطلب يسجّل طلب تدريب. الصورة من Wilfredor بترخيص CC0 1.0.',
+    name: 'Day Hike Backpack',
+    nameAr: 'حقيبة ظهر لرحلة يومية',
+    originalDescription: 'A daypack for water, snacks and an extra layer. Demo listing for FUSHA. Checkout creates a practice order. Photo by Wilfredor (CC0 1.0).',
+    description: 'A daypack for water, snacks and an extra layer.',
+    descriptionAr: 'حقيبة للماء والوجبات الخفيفة وقطعة ملابس إضافية.',
   },
   [demoProductIds.bottle]: {
-    name: 'Steel Water Bottle (Demo)',
-    nameAr: 'قارورة ماء من الفولاذ (تجريبي)',
+    name: 'Steel Water Bottle',
+    nameAr: 'قارورة ماء من الفولاذ',
     description: 'A reusable bottle with a screw cap for carrying drinking water on day trips.',
     descriptionAr: 'قارورة قابلة لإعادة الاستخدام بغطاء لولبي لحمل ماء الشرب في الرحلات اليومية.',
   },
   [demoProductIds.poles]: {
-    name: 'Adjustable Trekking Poles (Demo)',
-    nameAr: 'عصي مشي قابلة للتعديل (تجريبي)',
+    name: 'Adjustable Trekking Poles',
+    nameAr: 'عصي مشي قابلة للتعديل',
     description: 'A pair of adjustable poles for extra support on uneven walking trails.',
     descriptionAr: 'زوج من عصي المشي القابلة للتعديل لثبات إضافي على المسارات غير المستوية.',
   },
   [demoProductIds.sunHat]: {
-    name: 'Wide-Brim Sun Hat (Demo)',
-    nameAr: 'قبعة شمس عريضة الحواف (تجريبي)',
+    name: 'Wide-Brim Sun Hat',
+    nameAr: 'قبعة شمس عريضة الحواف',
     description: 'A wide-brim hat for sunny paths, viewpoints, and open picnic areas.',
     descriptionAr: 'قبعة عريضة الحواف للمسارات المشمسة ونقاط الإطلالة ومناطق التنزّه المكشوفة.',
   },
   [demoProductIds.headlamp]: {
-    name: 'Compact Headlamp (Demo)',
-    nameAr: 'مصباح رأس صغير (تجريبي)',
+    name: 'Compact Headlamp',
+    nameAr: 'مصباح رأس صغير',
     description: 'A hands-free light with an adjustable strap for setting up camp or finding gear after dark.',
     descriptionAr: 'مصباح بحزام قابل للتعديل يترك يديك حرتين عند تجهيز المخيّم أو البحث عن أغراضك في الظلام.',
   },
@@ -54,13 +55,13 @@ export function getProductCategory(category, language) {
 }
 
 export function getProductContent(product, language) {
-  const demo = demoProducts[product.id]
-  const translate = language === 'ar' && demo
+  const catalog = demoProducts[product.id]
+  const useCatalogName = catalog && (product.name === catalog.name || product.name === `${catalog.name} (Demo)`)
+  const useCatalogDescription = catalog && product.description
+    && (product.description === catalog.description || product.description === catalog.originalDescription)
   return {
-    name: translate && product.name === demo.name ? demo.nameAr : product.name,
-    description: translate && product.description && product.description === demo.description
-      ? demo.descriptionAr
-      : product.description,
+    name: useCatalogName ? (language === 'ar' ? catalog.nameAr : catalog.name) : product.name,
+    description: useCatalogDescription ? (language === 'ar' ? catalog.descriptionAr : catalog.description) : product.description,
     category: getProductCategory(product.category, language),
   }
 }

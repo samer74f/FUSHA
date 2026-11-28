@@ -63,13 +63,14 @@ export default function ProductDetailsPage() {
       {!loading && product && (
         <article className="product-detail">
           {product.image_url ? (
-            <img className={credit ? 'store-catalog-photo' : undefined} src={product.image_url} alt={content.name} />
+            <PhotoCredit photo={credit}>
+              <img className={credit ? 'store-catalog-photo' : undefined} src={product.image_url} alt={content.name} />
+            </PhotoCredit>
           ) : <div className="product-detail-placeholder">FUSHA</div>}
           <div className="product-detail-copy">
             <span className="store-category">{content.category || t('Trip gear')}</span>
             <h1 dir="auto">{content.name}</h1>
             <p dir="auto">{content.description || t('Product details will be available soon.')}</p>
-            {credit && <PhotoCredit photo={credit} label={t('Photo source')} />}
             <strong className="product-detail-price">{Number(product.price).toFixed(2)} ₪</strong>
             <p className="product-stock">{Number(product.stock) > 0 ? t('In stock: {count}', { count: product.stock }) : t('Out of stock')}</p>
             {user || Number(product.stock) <= 0 ? (

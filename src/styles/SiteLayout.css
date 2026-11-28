@@ -13,14 +13,9 @@
   background: #fff;
 }
 
-.catalog-photo-credit {
+.catalog-photo-link,
+.catalog-photo-link img {
   display: block;
-  margin-block: .15rem .4rem;
-  color: #58665d;
-}
-
-.catalog-photo-credit a {
-  color: #244b38;
 }
 
 .site-layout-header {

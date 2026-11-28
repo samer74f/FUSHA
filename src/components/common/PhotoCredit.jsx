@@ -1,11 +1,10 @@
-export default function PhotoCredit({ photo, label }) {
+export default function PhotoCredit({ photo, children }) {
+  if (!photo) return children
+  const credit = [photo.author, photo.license].filter(Boolean).join(' · ')
+
   return (
-    <small className="catalog-photo-credit">
-      {label}{' '}
-      <a href={photo.source} target="_blank" rel="noreferrer" dir="auto">{photo.author}</a>
-      {photo.license && (
-        <>{' · '}<a href={photo.licenseUrl} target="_blank" rel="noreferrer" dir="ltr">{photo.license}</a></>
-      )}
-    </small>
+    <a className="catalog-photo-link" href={photo.source} title={credit} target="_blank" rel="noreferrer">
+      {children}
+    </a>
   )
 }
