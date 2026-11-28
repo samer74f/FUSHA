@@ -9,12 +9,13 @@ export default function Gallery({ pictures, name }) {
   const selected = pictures[active] ?? pictures[0]
   if (!selected) return null
   const credit = getCatalogPhoto(selected.url)
-  const alt = t.language === 'ar' ? credit?.altAr || name : selected.alt || name
+  const alt = t.language === 'ar' ? credit?.altAr || name : credit?.altEn || selected.alt || name
 
   return (
     <div className="pl-gallery">
-      <img className="pl-gallery-main" src={selected.url} alt={alt} />
-      {credit && <PhotoCredit photo={credit} label={t.details.photoCredit} />}
+      <PhotoCredit photo={credit}>
+        <img className="pl-gallery-main" src={selected.url} alt={alt} />
+      </PhotoCredit>
       {pictures.length > 1 && (
         <div className="pl-thumbs">
           {pictures.map((picture, index) => (

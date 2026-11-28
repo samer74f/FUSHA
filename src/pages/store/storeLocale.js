@@ -36,7 +36,6 @@ const arabic = {
   "Add to cart": "أضف إلى السلة",
   "Sign in to add to cart": "سجّل الدخول للإضافة إلى السلة",
   "No image available": "لا توجد صورة",
-  "Photo source": "مصدر الصورة",
   "Practical gear for your next adventure.": "معدات عملية لمغامرتك القادمة.",
   "Shopping cart": "سلة التسوق",
   "Continue shopping": "تابع التسوق",
