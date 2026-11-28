@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import ProductCard from '../../components/store/ProductCard.jsx'
 import { useAuth } from '../../components/auth/useAuth.js'
 import { useCart } from '../../components/store/useCart.js'
+import { getProductCategory, getProductContent } from './productContent.js'
 import { getProducts } from './storeService.js'
 import './store.css'
 import { useStoreLocale } from './storeLocale.js'
@@ -51,7 +52,9 @@ export default function StorePage() {
   )
 
   const filteredProducts = products.filter((product) => {
-    const matchesSearch = `${product.name} ${product.description ?? ''}`
+    const arabic = getProductContent(product, 'ar')
+    const matchesSearch = [product.name, product.description, product.category, arabic.name, arabic.description, arabic.category]
+      .join(' ')
       .toLowerCase()
       .includes(search.trim().toLowerCase())
     const matchesCategory = category === 'all' || product.category === category
@@ -64,9 +67,13 @@ export default function StorePage() {
     const message = addItem(product)
     setCartMessage(message ? { text: message } : {
       text: '{product} was added to your cart.',
-      values: { product: product.name },
+      product,
     })
   }
+
+  const noticeValues = cartMessage?.product
+    ? { product: getProductContent(cartMessage.product, language).name }
+    : undefined
 
   return (
     <main className="store-page" lang={language} dir={direction}>
@@ -90,13 +97,13 @@ export default function StorePage() {
         <div className="store-toolbar">
           <label>
             <span>{t('Search products')}</span>
-            <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder={t('Tent, backpack, flashlight…')} />
+            <input type="search" dir="auto" value={search} onChange={(event) => setSearch(event.target.value)} placeholder={t('Tent, backpack, flashlight…')} />
           </label>
           <label>
             <span>{t('Category')}</span>
             <select value={category} onChange={(event) => setCategory(event.target.value)}>
               <option value="all">{t('All categories')}</option>
-              {categories.map((item) => <option key={item} value={item}>{item}</option>)}
+              {categories.map((item) => <option key={item} value={item}>{getProductCategory(item, language)}</option>)}
             </select>
           </label>
           <label>
@@ -109,7 +116,7 @@ export default function StorePage() {
           </label>
         </div>
 
-        {cartMessage && <p className="store-notice" role="status">{t(cartMessage.text, cartMessage.values)} <Link to="/cart">{t('View cart')}</Link></p>}
+        {cartMessage && <p className="store-notice" role="status">{t(cartMessage.text, noticeValues)} <Link to="/cart">{t('View cart')}</Link></p>}
         {loading && <p className="store-state" aria-live="polite">{t('Loading products…')}</p>}
         {!loading && errorMessage && <p className="store-state store-state-error" role="alert">{t(errorMessage)}</p>}
         {!loading && !errorMessage && filteredProducts.length === 0 && (

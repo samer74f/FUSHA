@@ -1,4 +1,5 @@
 import { getLocalizedPlaceContent } from '../pages/places/placesData.js'
+import { getPlaceActivities, getPlacePlan } from '../pages/places/placePlans.js'
 import { result, supabase } from './supabase.js'
 
 const placeColumns = 'id,slug,name,description,region,category_id,country,latitude,longitude,difficulty'
@@ -81,7 +82,9 @@ function normalizePlaceSearch(value) {
 
 function matchesPlaceSearch(place, search) {
   const arabic = getLocalizedPlaceContent(place, 'ar')
-  const searchableText = [place.name, place.region, place.description, arabic.name, arabic.region, arabic.description]
+  const plan = getPlacePlan(place.slug)
+  const searchableText = [place.name, place.region, place.description, arabic.name, arabic.region, arabic.description,
+    ...getPlaceActivities(plan, 'en'), ...getPlaceActivities(plan, 'ar')]
   return normalizePlaceSearch(searchableText.join(' ')).includes(search)
 }
 

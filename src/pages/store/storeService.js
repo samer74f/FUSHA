@@ -6,6 +6,10 @@ export async function getProducts() {
   return supabase.from('products').select(PRODUCT_FIELDS).eq('is_active', true).order('name')
 }
 
+export async function getProductsByIds(ids) {
+  return supabase.from('products').select(PRODUCT_FIELDS).eq('is_active', true).in('id', ids)
+}
+
 export async function getProduct(productId) {
   return supabase
     .from('products')
@@ -18,7 +22,7 @@ export async function getProduct(productId) {
 export async function getOrders(userId) {
   return supabase
     .from('orders')
-    .select('id, recipient_name, total, status, created_at, order_items(id, product_name, unit_price, quantity)')
+    .select('id, recipient_name, total, status, created_at, order_items(id, product_id, product_name, unit_price, quantity)')
     .eq('user_id', userId)
     .order('created_at', { ascending: false })
 }

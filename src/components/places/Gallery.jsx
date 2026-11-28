@@ -1,15 +1,20 @@
 import { useState } from 'react'
 import { usePlacesText } from '../../pages/places/placesText'
+import { getCatalogPhoto } from '../../services/catalogPhotos.js'
+import PhotoCredit from '../common/PhotoCredit'
 
 export default function Gallery({ pictures, name }) {
   const t = usePlacesText()
   const [active, setActive] = useState(0)
   const selected = pictures[active] ?? pictures[0]
   if (!selected) return null
+  const credit = getCatalogPhoto(selected.url)
+  const alt = t.language === 'ar' ? credit?.altAr || name : selected.alt || name
 
   return (
     <div className="pl-gallery">
-      <img className="pl-gallery-main" src={selected.url} alt={selected.alt || name} />
+      <img className="pl-gallery-main" src={selected.url} alt={alt} />
+      {credit && <PhotoCredit photo={credit} label={t.details.photoCredit} />}
       {pictures.length > 1 && (
         <div className="pl-thumbs">
           {pictures.map((picture, index) => (

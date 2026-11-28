@@ -12,7 +12,13 @@ export default function PlaceFilters({ places, params, onChange }) {
 
   return (
     <form className="pl-filters" role="search" onSubmit={(event) => event.preventDefault()}>
-      <input type="search" className="pl-search" placeholder={t.explore.search} aria-label={t.explore.search} {...bind('q')} />
+      <label className="pl-search">
+        {t.explore.searchLabel}
+        <span className="pl-search-field">
+          <span className="pl-search-icon" aria-hidden="true" />
+          <input type="search" dir="auto" placeholder={t.explore.search} {...bind('q')} />
+        </span>
+      </label>
       <label>
         {t.explore.city}
         <select {...bind('city')}>

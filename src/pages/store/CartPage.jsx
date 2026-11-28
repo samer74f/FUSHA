@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../../components/auth/useAuth.js'
 import { useCart } from '../../components/store/useCart.js'
+import { getProductContent } from './productContent.js'
 import './store.css'
 import { useStoreLocale } from './storeLocale.js'
 
@@ -30,7 +31,7 @@ export default function CartPage() {
                 <article className="cart-item" key={item.product.id}>
                   {item.product.image_url ? <img src={item.product.image_url} alt="" /> : <div className="cart-item-placeholder">F</div>}
                   <div className="cart-item-info">
-                    <h2>{item.product.name}</h2>
+                    <h2 dir="auto">{getProductContent(item.product, language).name}</h2>
                     <p>{Number(item.product.price).toFixed(2)} ₪</p>
                     <label className="quantity-control">
                       <span>{t('Quantity')}</span>

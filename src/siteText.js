@@ -2,6 +2,7 @@ export const siteText = {
   en: {
     brand: "FUSHA",
     navigation: "Main navigation",
+    language: "Choose language",
     home: "Home",
     places: "Places",
     trips: "Trips",
@@ -13,6 +14,7 @@ export const siteText = {
   ar: {
     brand: "فُسحة",
     navigation: "القائمة الرئيسية",
+    language: "اختيار اللغة",
     home: "الرئيسية",
     places: "الأماكن",
     trips: "الرحلات",

@@ -32,7 +32,10 @@ function SiteHeader({ text, language, onLanguageChange }) {
   const isAuthPage = location.pathname === "/login" || location.pathname === "/register";
   const returnPath = location.pathname + location.search + location.hash;
   const loginState = isAuthPage ? undefined : { from: { pathname: returnPath } };
-  const nextLanguage = language === "ar" ? "en" : "ar";
+  function closeLanguageMenu(menu) {
+    menu.open = false;
+    menu.querySelector("summary").focus();
+  }
 
   return (
     <header className="site-layout-header">
@@ -46,10 +49,24 @@ function SiteHeader({ text, language, onLanguageChange }) {
         {!loading && (user
           ? <NavLink to="/profile">{text.profile}</NavLink>
           : <NavLink to="/login" state={loginState}>{text.signIn}</NavLink>)}
-        <button className="site-language-button" lang={nextLanguage} type="button"
-          onClick={() => onLanguageChange(nextLanguage)}>
-          {nextLanguage === "ar" ? "العربية" : "English"}
-        </button>
+        <details className="site-language" onKeyDown={(event) => {
+          if (event.key === "Escape" && event.currentTarget.open) closeLanguageMenu(event.currentTarget);
+        }}>
+          <summary className="site-language-button" aria-label={text.language}>
+            {language === "ar" ? "العربية" : "English"}
+          </summary>
+          <div className="site-language-options">
+            {[["ar", "العربية"], ["en", "English"]].map(([code, label]) => (
+              <button key={code} type="button" lang={code} aria-pressed={language === code}
+                onClick={(event) => {
+                  onLanguageChange(code);
+                  closeLanguageMenu(event.currentTarget.closest("details"));
+                }}>
+                {label}
+              </button>
+            ))}
+          </div>
+        </details>
       </nav>
     </header>
   );
@@ -98,7 +115,7 @@ function App() {
             } />
             <Route path="/admin/store" element={<AdminRoute><AdminStorePage /></AdminRoute>} />
           </Routes>
-          <footer className="site-layout-footer">{text.brand} · NewTech Academy</footer>
+          <footer className="site-layout-footer">{text.brand}</footer>
         </div>
       </StoreLocaleContext.Provider>
     </PlacesLanguageContext.Provider>

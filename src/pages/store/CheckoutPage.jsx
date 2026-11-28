@@ -6,6 +6,7 @@ import { clearCheckoutRequest, getCheckoutRequest, readCheckoutRequest } from '.
 import { createOrder, getOrderByRequest, isCheckoutAvailable } from './storeService.js'
 import './store.css'
 import { useStoreLocale } from './storeLocale.js'
+import { getProductContent } from './productContent.js'
 
 const checkoutUnavailable = 'Checkout is temporarily unavailable. You can keep browsing the store.'
 
@@ -173,7 +174,7 @@ export default function CheckoutPage() {
           <h2>{t('Order summary')}</h2>
           {items.map((item) => (
             <p className="checkout-line" key={item.product.id}>
-              <span>{item.product.name} × {item.quantity}</span>
+              <span dir="auto">{getProductContent(item.product, language).name} × {item.quantity}</span>
               <strong>{(Number(item.product.price) * item.quantity).toFixed(2)} ₪</strong>
             </p>
           ))}
