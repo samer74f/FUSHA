@@ -4,7 +4,9 @@ FUSHA combines place discovery and reviews, trip planning, outdoor equipment, an
 
 ## Run the app
 
-1. Use Node.js 24 and run `npm ci`.
+React connects directly to Supabase for sign-in and data. The local npm and Vite tools run on Node.js.
+
+1. Run `npm ci` to install the project dependencies.
 2. Copy `.env.example` to `.env.local`. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` from the shared FUSHA project.
 3. Run `npm run dev` and open the local URL from the terminal.
 
