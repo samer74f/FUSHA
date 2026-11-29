@@ -1,4 +1,4 @@
-import { tripSupabase } from "./tripSupabaseClient";
+import { result as runTripQuery, supabase } from "./supabase";
 
 const tripColumns = "id,title,description,starts_at,ends_at,meeting_point,organizer_id,capacity,status";
 const participantColumns = "id,profile_id,status,created_at";
@@ -7,14 +7,8 @@ let tripTypeColumnExists;
 let approvedCountFunctionMissing = false;
 
 function getClient() {
-  if (!tripSupabase) throw new Error("trip_not_configured");
-  return tripSupabase;
-}
-
-async function runTripQuery(query) {
-  const { data, error } = await query;
-  if (error) throw error;
-  return data;
+  if (!supabase) throw new Error("trip_not_configured");
+  return supabase;
 }
 
 async function readAllPages(buildQuery) {

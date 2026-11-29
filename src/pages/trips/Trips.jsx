@@ -1,12 +1,11 @@
 import { useEffect, useState } from "react";
-import { BrowserRouter, Link, Navigate, Route, Routes, useInRouterContext, useLocation } from "react-router-dom";
+import { Link, Navigate, Route, Routes, useLocation } from "react-router-dom";
+import { useAuth } from "../../components/auth/useAuth";
 import TripCard from "../../components/trips/TripCard";
 import TripFilters from "../../components/trips/TripFilters";
 import { TripLoadError } from "../../components/trips/TripMessages";
 import { tripText } from "../../components/trips/tripText";
-import { applyLanguage, getSavedLanguage } from "../../services/languagePreferences";
 import { getTrips } from "../../services/tripService";
-import { tripSupabase } from "../../services/tripSupabaseClient";
 import CreateTrip from "./CreateTrip";
 import EditTrip from "./EditTrip";
 import TripDetails from "./TripDetails";
@@ -65,31 +64,17 @@ function TripList({ text, language, user }) {
   );
 }
 
-function TripsSection({ language, loginPath, onLanguageChange }) {
+function Trips({ language, loginPath }) {
   const location = useLocation();
-  const [user, setUser] = useState(tripSupabase ? undefined : null);
-
-  useEffect(() => {
-    if (!tripSupabase) return;
-    const { data } = tripSupabase.auth.onAuthStateChange((_event, session) => {
-      setUser(session?.user ?? null);
-    });
-    return () => data.subscription.unsubscribe();
-  }, []);
-
+  const { user, loading } = useAuth();
   const text = tripText[language];
-  const nextLanguage = language === "ar" ? "en" : "ar";
-  const pageProps = { text, language, user, loginPath };
+  const pageProps = { text, language, loginPath, user: loading ? undefined : user };
 
   return (
     <section className="trips-page" lang={language} dir={language === "ar" ? "rtl" : "ltr"}>
       <div className="trips-content">
         <div className="trip-toolbar">
           <Link className="trip-brand" to="/trips">{language === "ar" ? "فُسحة" : "FUSHA"}</Link>
-          {onLanguageChange && (
-            <button className="trip-button trip-secondary" type="button" lang={nextLanguage}
-              onClick={() => onLanguageChange(nextLanguage)}>{text.switchLanguage}</button>
-          )}
         </div>
         <Routes key={location.pathname}>
           <Route index element={<TripList {...pageProps} />} />
@@ -100,34 +85,6 @@ function TripsSection({ language, loginPath, onLanguageChange }) {
         </Routes>
       </div>
     </section>
-  );
-}
-
-function Trips({ loginPath, language: siteLanguage }) {
-  const hasRouter = useInRouterContext();
-  const [language, setLanguage] = useState(getSavedLanguage);
-
-  useEffect(() => {
-    if (!siteLanguage) applyLanguage(language);
-  }, [language, siteLanguage]);
-
-  const section = (
-    <TripsSection
-      loginPath={loginPath}
-      language={siteLanguage ?? language}
-      onLanguageChange={siteLanguage ? undefined : setLanguage}
-    />
-  );
-
-  if (hasRouter) return section;
-
-  return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/trips/*" element={section} />
-        <Route path="*" element={<Navigate to="/trips" replace />} />
-      </Routes>
-    </BrowserRouter>
   );
 }
 

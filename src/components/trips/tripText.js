@@ -2,7 +2,6 @@ export const tripTypes = ["Individual", "Family", "Group"];
 
 export const tripText = {
   en: {
-    switchLanguage: "العربية",
     explore: "Explore trips",
     create: "Create trip",
     details: "View details",
@@ -104,7 +103,6 @@ export const tripText = {
     },
   },
   ar: {
-    switchLanguage: "English",
     explore: "استكشف الرحلات",
     create: "إنشاء رحلة",
     details: "عرض التفاصيل",

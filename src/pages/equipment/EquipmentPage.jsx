@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useAuth } from '../../components/auth/useAuth'
 import { result, supabase } from '../../services/supabase'
 import { categories, getEquipmentCategories, guide, localizeGuideRow, localizeTemplateRow, templates } from './equipmentCatalog'
 import { equipmentText } from './equipmentText'
@@ -7,53 +8,6 @@ import { equipmentVideos } from './equipmentVideos'
 import PackingList from './PackingList'
 import UsedGear from './UsedGear'
 import './equipment.css'
-
-function Account({ owner, text }) {
-  const [open, setOpen] = useState(false)
-  const [busy, setBusy] = useState(false)
-  const [message, setMessage] = useState('')
-  if (!supabase) return null
-
-  async function signIn(event) {
-    event.preventDefault()
-    setBusy(true)
-    setMessage('')
-    try {
-      const email = new FormData(event.currentTarget).get('email')
-      await result(supabase.auth.signInWithOtp({
-        email, options: { emailRedirectTo: window.location.origin + window.location.pathname },
-      }))
-      setMessage('sent')
-    } catch {
-      setMessage('signInError')
-    } finally {
-      setBusy(false)
-    }
-  }
-
-  async function signOut() {
-    setBusy(true)
-    setMessage('')
-    try { await result(supabase.auth.signOut()) }
-    catch { setMessage('signOutError') }
-    finally { setBusy(false) }
-  }
-
-  return (
-    <div className="account">
-      {owner
-        ? <button className="secondary" disabled={busy} onClick={signOut}>{text.signOut}</button>
-        : <button className="secondary" aria-expanded={open} onClick={() => setOpen(value => !value)}>{text.signIn}</button>}
-      {!owner && open && (
-        <form className="inline-form" onSubmit={signIn}>
-          <input type="email" name="email" dir="ltr" aria-label={text.email} placeholder="name@example.com" required />
-          <button disabled={busy}>{text.send}</button>
-        </form>
-      )}
-      {message && <p role="status">{text[message]}</p>}
-    </div>
-  )
-}
 
 function EquipmentGuide({ items, language, title, text }) {
   const categoryLabels = getEquipmentCategories(language)
@@ -107,10 +61,11 @@ function currentSection() {
   return Object.hasOwn(equipmentText.en.sections, key) ? key : 'guide'
 }
 
-export default function EquipmentPage({ language = 'en', onLanguageChange }) {
+export default function EquipmentPage({ language = 'en' }) {
   const text = equipmentText[language] ?? equipmentText.en
+  const { user } = useAuth()
+  const owner = user?.id ?? null
   const [section, setSection] = useState(currentSection)
-  const [owner, setOwner] = useState(null)
   const [items, setItems] = useState(guide)
   const [packingTemplates, setPackingTemplates] = useState(templates)
   const [listings, setListings] = useState([])
@@ -122,17 +77,6 @@ export default function EquipmentPage({ language = 'en', onLanguageChange }) {
     const sync = () => setSection(currentSection())
     window.addEventListener('hashchange', sync)
     return () => window.removeEventListener('hashchange', sync)
-  }, [])
-
-  useEffect(() => {
-    if (!supabase) return
-    const { data } = supabase.auth.onAuthStateChange((event, session) => {
-      if (event === 'SIGNED_IN' && window.location.hash.includes('access_token=')) {
-        window.history.replaceState(null, '', window.location.pathname + window.location.search)
-      }
-      setOwner(session?.user.id ?? null)
-    })
-    return () => data.subscription.unsubscribe()
   }, [])
 
   useEffect(() => {
@@ -163,15 +107,6 @@ export default function EquipmentPage({ language = 'en', onLanguageChange }) {
       <header className="site-header">
         <div className="wrap header-inner">
           <a className="brand" href="#guide">{text.brand}<span>.</span></a>
-          <div className="equipment-header-controls">
-            <Account key={owner ?? 'guest'} owner={owner} text={text.account} />
-            {onLanguageChange && (
-              <button type="button" className="secondary" lang={language === 'ar' ? 'en' : 'ar'}
-                onClick={() => onLanguageChange(language === 'ar' ? 'en' : 'ar')}>
-                {language === 'ar' ? 'English' : 'العربية'}
-              </button>
-            )}
-          </div>
         </div>
       </header>
       <main className="wrap">
