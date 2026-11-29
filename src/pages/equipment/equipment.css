@@ -31,7 +31,6 @@
 :where(.equipment-shell) .header-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .75rem; min-height: 4.5rem; padding-block: .6rem; }
 :where(.equipment-shell) .brand { text-decoration: none; font-size: 1.75rem; font-weight: 900; color: var(--forest); }
 :where(.equipment-shell) .brand span { color: #ad661e; }
-:where(.equipment-shell) .account { display: grid; justify-items: end; gap: .4rem; }
 :where(.equipment-shell) .intro {
   margin-top: 1.6rem;
   border-radius: 1.25rem;
@@ -97,9 +96,7 @@
 @media (max-width: 480px) {
   :where(.equipment-shell) .listing-form fieldset { grid-template-columns: 1fr; }
   :where(.equipment-shell) .header-inner { align-items: start; }
-  :where(.equipment-shell) .account .inline-form { justify-content: end; }
 }
 
-:where(.equipment-shell) .equipment-header-controls { display: flex; flex-wrap: wrap; align-items: flex-start; gap: .5rem; }
 :where(.equipment-shell) .equipment-search { width: min(100%, 22rem); margin-block-start: .75rem; color: var(--muted); }
 :where(.equipment-shell) .equipment-contact { margin-block-start: .45rem; overflow-wrap: anywhere; }

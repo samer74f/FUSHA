@@ -5,15 +5,6 @@ export const equipmentText = {
     intro: 'Choose your gear and get your packing list ready before you leave.',
     loadError: 'Unable to load data from Supabase. Reload the page to try again.',
     sections: { guide: 'Equipment Guide', packing: 'Packing List', used: 'Used Equipment' },
-    account: {
-      signOut: 'Sign out',
-      signIn: 'Sign in',
-      email: 'Email address',
-      send: 'Send sign-in link',
-      sent: 'We sent a sign-in link to your email.',
-      signInError: 'Unable to send a sign-in link. Try again.',
-      signOutError: 'Unable to sign out. Try again.',
-    },
     guide: {
       categories: 'Equipment categories',
       search: 'Search equipment by name',
@@ -93,15 +84,6 @@ export const equipmentText = {
     intro: 'اختر معدات رحلتك وجهّز قائمتك قبل الانطلاق.',
     loadError: 'تعذّر تحميل البيانات من Supabase. أعد تحميل الصفحة للمحاولة مجددًا.',
     sections: { guide: 'دليل المعدات', packing: 'قائمة التجهيز', used: 'المعدات المستعملة' },
-    account: {
-      signOut: 'تسجيل الخروج',
-      signIn: 'تسجيل الدخول',
-      email: 'البريد الإلكتروني',
-      send: 'أرسل رابط الدخول',
-      sent: 'أرسلنا رابط تسجيل الدخول إلى بريدك الإلكتروني.',
-      signInError: 'تعذّر إرسال رابط الدخول. حاول مجددًا.',
-      signOutError: 'تعذّر تسجيل الخروج. حاول مجددًا.',
-    },
     guide: {
       categories: 'فئات المعدات',
       search: 'ابحث عن معدّة بالاسم',
